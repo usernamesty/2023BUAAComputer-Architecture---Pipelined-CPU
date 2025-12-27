@@ -1,0 +1,16 @@
+MO E_M_REG NULL E_M_reg.v vlg1A/_e___m___r_e_g.bin 1701532654
+MO M_W_REG NULL M_W_reg.v vlg4C/_m___w___r_e_g.bin 1701532724
+MO CMP NULL CMP.v vlg5C/_c_m_p.bin 1701941194
+MO E_M_reg NULL E_M_reg.v vlg7A/_e___m__reg.bin 1701941194
+MO DM NULL DM.v vlg21/_d_m.bin 1701941194
+MO M_W_reg NULL M_W_reg.v vlg2C/_m___w__reg.bin 1701941194
+MO D_E_reg NULL D_E_reg.v vlg69/_d___e__reg.bin 1701941194
+MO ALU1 NULL ALU.v vlg03/_a_l_u1.bin 1701532712
+MO NPC NULL NPC.v vlg71/_n_p_c.bin 1701941194
+MO EXT NULL EXT.v vlg49/_e_x_t.bin 1701941194
+MO ctrler NULL ctrler.v vlg54/ctrler.bin 1701941194
+MO GRF NULL GRF.v vlg4F/_g_r_f.bin 1701941194
+MO mips NULL mips.v vlg1D/mips.bin 1701941194
+MO IFU NULL IFU.v vlg54/_i_f_u.bin 1701941194
+MO F_D_Reg NULL F_D_Reg.v vlg6A/_f___d___reg.bin 1701941194
+MO ALU NULL ALU.v vlg2A/_a_l_u.bin 1701941194

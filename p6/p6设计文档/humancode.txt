@@ -1,0 +1,863 @@
+label0: ori $2, $4, 32459
+label1: ori $2, $3, 12214
+label2: ori $2, $2, 27545
+label3: ori $2, $5, 22872
+label4: ori $3, $1, 25452
+label5: ori $4, $2, 27499
+label6: ori $2, $1, 29101
+label7: ori $3, $3, 20636
+label8: ori $1, $2, 22808
+label9: ori $5, $3, 19144
+label10: sub $3, $4, $3
+label11: sw $3, 4($0)
+label12: or $3, $5, $1
+label13: lw $2, 4($0)
+label14: add $1, $3, $3
+label15: jal label17
+label16: lui $4, 24100
+label17: add $1, $2, $5
+label18: lui $5, 19476
+label19: jalrr $31, $31
+label20: sw $4, 8($0)
+label21: lui $3, 19239
+label22: lui $3, 32457
+label23: lui $1, 17429
+label24: ori $4, $3, 21054
+label25: lui $3, 3156
+label26: jal label28
+label27: beq $3, $3, label29
+label28: jr $31
+label29: addi $31, $31, 12
+label30: beq $1, $2, label32
+label31: beq $2, $1, label34
+label32: beq $5, $4, label34
+label33: sw $5, 12($0)
+label34: add $3, $1, $4
+label35: lw $3, 12($0)
+label36: lui $3, 21152
+label37: add $3, $1, $2
+label38: lw $4, 8($0)
+label39: lw $2, 8($0)
+label40: sw $4, 12($0)
+label41: jal label43
+label42: jr $31
+label43: addi $31, $31, 12
+label44: lw $2, 12($0)
+label45: beq $2, $4, label48
+label46: ori $5, $1, 8146
+label47: sub $3, $2, $5
+label48: sw $5, 4($0)
+label49: jalrr $31, $31
+label50: beq $4, $4, label53
+label51: jal label53
+label52: add $5, $3, $3
+label53: jalrr $1, $31
+label54: addi $31, $31, 12
+label55: or $2, $2, $4
+label56: or $3, $4, $3
+label57: sub $1, $3, $2
+label58: add $4, $3, $1
+label59: jal label61
+label60: jr $31
+label61: addi $31, $31, 12
+label62: beq $3, $5, label64
+label63: lw $1, 4($0)
+label64: lui $4, 28407
+label65: lui $1, 19781
+label66: ori $4, $5, 18830
+label67: jal label69
+label68: ori $2, $4, 10732
+label69: jalrr $1, $31
+label70: addi $31, $31, 12
+label71: lui $4, 23663
+label72: or $4, $2, $3
+label73: jalrr $31, $31
+label74: beq $3, $4, label77
+label75: sw $4, 4($0)
+label76: or $4, $3, $2
+label77: sub $4, $2, $4
+label78: beq $4, $2, label81
+label79: jal label82
+label80: jal label84
+label81: jal label83
+label82: or $3, $3, $2
+label83: jal label86
+label84: sw $4, 8($0)
+label85: sub $2, $4, $4
+label86: sw $2, 12($0)
+label87: lw $3, 8($0)
+label88: add $2, $3, $5
+label89: beq $5, $3, label91
+label90: beq $4, $3, label92
+label91: sw $2, 12($0)
+label92: ori $1, $4, 12525
+label93: sw $2, 8($0)
+label94: beq $4, $3, label97
+label95: jr $31
+label96: addi $31, $31, 12
+label97: or $3, $3, $3
+label98: or $3, $1, $4
+label99: lui $4, 29414
+label100: ori $2, $5, 16792
+label101: sw $5, 8($0)
+label102: lw $4, 4($0)
+label103: lw $2, 8($0)
+label104: lui $1, 15222
+label105: sub $1, $5, $3
+label106: lw $4, 8($0)
+label107: or $3, $2, $3
+label108: ori $3, $3, 29128
+label109: add $3, $3, $4
+label110: lw $3, 8($0)
+label111: add $5, $1, $2
+label112: sub $4, $1, $4
+label113: or $1, $1, $2
+label114: or $2, $5, $3
+label115: jalrr $31, $31
+label116: jal label119
+label117: jr $31
+label118: addi $31, $31, 12
+label119: lui $4, 338
+label120: lw $3, 8($0)
+label121: sub $2, $3, $4
+label122: sub $4, $4, $1
+label123: lui $1, 27911
+label124: sub $2, $1, $3
+label125: ori $1, $3, 22108
+label126: or $3, $3, $1
+label127: ori $1, $2, 15091
+label128: add $4, $2, $4
+label129: sw $4, 0($0)
+label130: beq $2, $4, label132
+label131: lw $3, 4($0)
+label132: ori $2, $2, 23072
+label133: lui $2, 31519
+label134: ori $2, $4, 5392
+label135: ori $2, $5, 31763
+label136: or $4, $4, $1
+label137: or $1, $2, $2
+label138: sub $5, $2, $4
+label139: lui $4, 20737
+label140: or $1, $1, $2
+label141: beq $3, $4, label143
+label142: beq $2, $4, label144
+label143: beq $1, $5, label147
+label144: add $4, $3, $2
+label145: ori $1, $2, 23927
+label146: beq $4, $3, label148
+label147: sw $5, 4($0)
+label148: lui $2, 32153
+label149: lui $4, 5231
+label150: sub $4, $1, $2
+label151: jal label152
+label152: add $5, $3, $2
+label153: jr $31
+label154: addi $31, $31, 12
+label155: or $3, $3, $3
+label156: lui $1, 16764
+label157: lui $4, 26441
+label158: sub $4, $3, $3
+label159: sub $4, $4, $3
+label160: jal label163
+label161: sub $4, $4, $3
+label162: sub $3, $1, $1
+label163: lui $1, 21643
+label164: jalrr $31, $31
+label165: jr $31
+label166: addi $31, $31, 12
+label167: add $4, $2, $4
+label168: jal label170
+label169: beq $4, $3, label171
+label170: jal label172
+label171: jalrr $1, $31
+label172: addi $31, $31, 12
+label173: jalrr $31, $31
+label174: lui $4, 4624
+label175: beq $3, $3, label177
+label176: lw $2, 8($0)
+label177: lw $4, 4($0)
+label178: lui $5, 26379
+label179: lw $3, 12($0)
+label180: jalrr $31, $31
+label181: sub $3, $4, $4
+label182: jalrr $31, $31
+label183: beq $4, $3, label185
+label184: lw $5, 12($0)
+label185: jal label189
+label186: sw $2, 8($0)
+label187: ori $2, $5, 10700
+label188: lui $3, 19932
+label189: add $4, $3, $3
+label190: jalrr $1, $31
+label191: addi $31, $31, 12
+label192: lui $2, 18681
+label193: or $3, $4, $1
+label194: sub $3, $1, $2
+label195: lw $4, 8($0)
+label196: or $3, $5, $2
+label197: ori $1, $3, 13266
+label198: beq $3, $4, label199
+label199: sub $3, $3, $1
+label200: jal label203
+label201: or $3, $4, $3
+label202: jr $31
+label203: addi $31, $31, 12
+label204: lw $3, 8($0)
+label205: sw $4, 4($0)
+label206: add $3, $2, $3
+label207: or $4, $4, $3
+label208: beq $5, $4, label210
+label209: or $3, $4, $2
+label210: beq $5, $4, label212
+label211: jal label215
+label212: ori $5, $3, 12834
+label213: beq $4, $3, label216
+label214: beq $5, $1, label216
+label215: lw $2, 8($0)
+label216: jr $31
+label217: addi $31, $31, 12
+label218: add $3, $2, $2
+label219: add $5, $3, $3
+label220: sw $2, 12($0)
+label221: lui $1, 12109
+label222: add $3, $5, $2
+label223: or $2, $1, $3
+label224: sw $4, 4($0)
+label225: beq $4, $4, label228
+label226: ori $5, $1, 437
+label227: ori $3, $3, 28277
+label228: beq $1, $2, label231
+label229: ori $4, $4, 2831
+label230: or $4, $4, $3
+label231: or $1, $4, $5
+label232: or $1, $3, $3
+label233: lui $1, 3416
+label234: sub $3, $1, $2
+label235: beq $4, $2, label238
+label236: lui $5, 5434
+label237: jalrr $31, $31
+label238: lui $4, 21997
+label239: lui $2, 12475
+label240: add $2, $3, $2
+label241: sub $3, $2, $1
+label242: beq $3, $4, label246
+label243: jal label245
+label244: jr $31
+label245: addi $31, $31, 12
+label246: beq $3, $5, label248
+label247: sub $4, $2, $2
+label248: sw $2, 8($0)
+label249: jalrr $31, $31
+label250: beq $2, $2, label252
+label251: add $1, $3, $4
+label252: sw $2, 12($0)
+label253: jal label254
+label254: jalrr $31, $31
+label255: lui $4, 1332
+label256: lw $2, 8($0)
+label257: ori $3, $1, 23172
+label258: jalrr $1, $31
+label259: addi $31, $31, 12
+label260: ori $3, $3, 5214
+label261: lui $4, 7796
+label262: beq $4, $3, label265
+label263: lui $5, 32231
+label264: beq $3, $1, label267
+label265: or $4, $4, $4
+label266: lw $1, 12($0)
+label267: lw $4, 4($0)
+label268: lw $4, 8($0)
+label269: beq $2, $2, label271
+label270: lw $2, 12($0)
+label271: sub $3, $3, $2
+label272: beq $3, $2, label275
+label273: sub $2, $4, $3
+label274: sub $1, $5, $5
+label275: sub $4, $4, $2
+label276: beq $5, $2, label279
+label277: jal label281
+label278: jal label281
+label279: jr $31
+label280: addi $31, $31, 12
+label281: jalrr $31, $31
+label282: lui $3, 3381
+label283: lui $3, 17864
+label284: jal label285
+label285: ori $2, $1, 19658
+label286: sub $2, $1, $4
+label287: or $3, $4, $4
+label288: lui $1, 26216
+label289: jal label293
+label290: lui $3, 16051
+label291: add $3, $4, $3
+label292: jalrr $1, $31
+label293: addi $31, $31, 12
+label294: ori $2, $3, 22732
+label295: ori $4, $2, 2818
+label296: beq $4, $5, label299
+label297: jal label299
+label298: beq $2, $2, label301
+label299: beq $2, $4, label300
+label300: lui $3, 24290
+label301: jal label304
+label302: or $5, $2, $2
+label303: jalrr $1, $31
+label304: addi $31, $31, 12
+label305: lui $2, 30570
+label306: lw $2, 0($0)
+label307: sw $2, 8($0)
+label308: beq $2, $3, label311
+label309: lw $3, 0($0)
+label310: or $2, $2, $1
+label311: beq $3, $2, label314
+label312: beq $1, $1, label315
+label313: sw $4, 4($0)
+label314: lw $4, 12($0)
+label315: jal label318
+label316: jal label318
+label317: sub $3, $2, $4
+label318: lui $2, 19619
+label319: jal label321
+label320: add $1, $4, $1
+label321: jalrr $1, $31
+label322: addi $31, $31, 12
+label323: sw $3, 4($0)
+label324: lw $3, 4($0)
+label325: lui $1, 5434
+label326: beq $3, $3, label329
+label327: sw $1, 8($0)
+label328: beq $2, $1, label331
+label329: sub $4, $1, $4
+label330: or $4, $5, $2
+label331: jal label334
+label332: jr $31
+label333: addi $31, $31, 12
+label334: add $2, $2, $2
+label335: beq $3, $3, label336
+label336: sub $2, $4, $4
+label337: or $4, $2, $3
+label338: sub $3, $5, $3
+label339: beq $5, $4, label340
+label340: jal label343
+label341: lw $3, 0($0)
+label342: jalrr $1, $31
+label343: addi $31, $31, 12
+label344: lw $3, 8($0)
+label345: lw $5, 8($0)
+label346: jal label347
+label347: lw $2, 0($0)
+label348: or $3, $3, $3
+label349: or $1, $1, $3
+label350: lui $4, 18374
+label351: jal label355
+label352: jr $31
+label353: addi $31, $31, 12
+label354: jal label357
+label355: sub $2, $4, $5
+label356: add $4, $1, $2
+label357: lui $4, 10510
+label358: lui $3, 17301
+label359: sub $3, $2, $4
+label360: lw $1, 4($0)
+label361: sub $4, $5, $4
+label362: jalrr $31, $31
+label363: add $5, $2, $4
+label364: sub $5, $4, $2
+label365: sub $2, $3, $4
+label366: jal label368
+label367: lui $4, 2184
+label368: sw $3, 4($0)
+label369: lw $5, 0($0)
+label370: sub $1, $3, $2
+label371: lui $3, 23345
+label372: or $2, $4, $5
+label373: sw $2, 8($0)
+label374: add $2, $3, $3
+label375: add $1, $2, $4
+label376: sw $2, 8($0)
+label377: ori $3, $3, 1104
+label378: or $3, $1, $2
+label379: add $3, $3, $5
+label380: sw $5, 0($0)
+label381: sw $2, 8($0)
+label382: jalrr $1, $31
+label383: addi $31, $31, 12
+label384: jal label387
+label385: jalrr $1, $31
+label386: addi $31, $31, 12
+label387: jal label388
+label388: sub $3, $2, $3
+label389: beq $2, $3, label391
+label390: jr $31
+label391: addi $31, $31, 12
+label392: lw $2, 4($0)
+label393: sub $4, $4, $3
+label394: lui $5, 4881
+label395: ori $3, $2, 23844
+label396: jal label400
+label397: lw $4, 0($0)
+label398: lui $2, 12934
+label399: ori $2, $2, 31670
+label400: jr $31
+label401: addi $31, $31, 12
+label402: beq $5, $3, label405
+label403: lui $2, 30719
+label404: jal label408
+label405: jal label407
+label406: or $4, $2, $4
+label407: lui $4, 11526
+label408: beq $4, $3, label412
+label409: or $3, $4, $5
+label410: or $2, $4, $1
+label411: sw $5, 0($0)
+label412: jalrr $1, $31
+label413: addi $31, $31, 12
+label414: jalrr $31, $31
+label415: add $5, $2, $3
+label416: lw $4, 0($0)
+label417: ori $1, $4, 28146
+label418: lw $2, 8($0)
+label419: lw $4, 12($0)
+label420: jalrr $31, $31
+label421: lw $5, 8($0)
+label422: ori $3, $4, 32484
+label423: beq $2, $3, label427
+label424: lw $3, 8($0)
+label425: lw $4, 4($0)
+label426: or $4, $4, $3
+label427: lui $2, 23976
+label428: or $1, $1, $1
+label429: ori $2, $3, 1402
+label430: beq $1, $4, label432
+label431: add $2, $3, $4
+label432: sw $5, 0($0)
+label433: ori $2, $4, 32088
+label434: beq $2, $5, label437
+label435: sub $3, $4, $4
+label436: sw $2, 8($0)
+label437: beq $4, $4, label439
+label438: lw $2, 8($0)
+label439: or $3, $2, $5
+label440: ori $3, $2, 24224
+label441: lw $5, 8($0)
+label442: or $2, $2, $2
+label443: beq $5, $5, label445
+label444: or $4, $3, $2
+label445: lw $2, 12($0)
+label446: sw $4, 4($0)
+label447: lw $4, 4($0)
+label448: lui $5, 4619
+label449: sub $3, $3, $1
+label450: jalrr $31, $31
+label451: jal label452
+label452: lw $2, 4($0)
+label453: lui $2, 22938
+label454: jal label456
+label455: beq $2, $3, label457
+label456: lui $2, 13152
+label457: beq $2, $4, label458
+label458: sub $3, $4, $3
+label459: jalrr $1, $31
+label460: addi $31, $31, 12
+label461: beq $1, $1, label462
+label462: jal label466
+label463: lw $2, 0($0)
+label464: jr $31
+label465: addi $31, $31, 12
+label466: beq $4, $2, label468
+label467: jal label470
+label468: jalrr $1, $31
+label469: addi $31, $31, 12
+label470: lw $4, 8($0)
+label471: beq $2, $4, label474
+label472: lui $2, 2358
+label473: sw $2, 8($0)
+label474: ori $3, $4, 14746
+label475: sw $1, 12($0)
+label476: ori $1, $3, 5004
+label477: or $5, $5, $3
+label478: lui $1, 9581
+label479: add $4, $3, $3
+label480: beq $5, $1, label482
+label481: lui $2, 8288
+label482: beq $1, $1, label483
+label483: lw $2, 0($0)
+label484: sw $1, 8($0)
+label485: ori $3, $3, 5219
+label486: sw $3, 12($0)
+label487: ori $1, $4, 13380
+label488: add $3, $2, $5
+label489: sub $4, $1, $2
+label490: lui $1, 28248
+label491: jal label494
+label492: lui $3, 4184
+label493: jr $31
+label494: addi $31, $31, 12
+label495: sub $3, $4, $3
+label496: sub $4, $3, $5
+label497: jal label499
+label498: ori $3, $4, 16462
+label499: add $3, $4, $4
+label500: sw $3, 0($0)
+label501: ori $4, $5, 325
+label502: sub $3, $2, $4
+label503: beq $4, $1, label507
+label504: jalrr $1, $31
+label505: addi $31, $31, 12
+label506: ori $1, $3, 9900
+label507: add $4, $1, $2
+label508: or $3, $5, $4
+label509: add $5, $3, $4
+label510: lw $3, 4($0)
+label511: beq $2, $4, label513
+label512: lui $4, 14706
+label513: sw $1, 8($0)
+label514: jalrr $31, $31
+label515: ori $1, $4, 7462
+label516: lw $5, 4($0)
+label517: lw $4, 4($0)
+label518: sw $4, 0($0)
+label519: lw $2, 8($0)
+label520: or $2, $5, $2
+label521: jal label525
+label522: jal label524
+label523: jalrr $1, $31
+label524: addi $31, $31, 12
+label525: add $5, $1, $1
+label526: add $1, $4, $4
+label527: lw $3, 4($0)
+label528: jal label530
+label529: jr $31
+label530: addi $31, $31, 12
+label531: lui $4, 22329
+label532: lui $1, 5396
+label533: lui $1, 18170
+label534: sub $2, $5, $4
+label535: add $5, $2, $3
+label536: ori $2, $3, 9683
+label537: jalrr $31, $31
+label538: jalrr $31, $31
+label539: sub $5, $1, $4
+label540: sub $3, $2, $4
+label541: jalrr $31, $31
+label542: jal label543
+label543: jalrr $1, $31
+label544: addi $31, $31, 12
+label545: sw $3, 0($0)
+label546: jal label549
+label547: sw $5, 8($0)
+label548: jalrr $1, $31
+label549: addi $31, $31, 12
+label550: jalrr $31, $31
+label551: beq $2, $3, label554
+label552: sw $1, 12($0)
+label553: sub $4, $4, $5
+label554: add $4, $3, $3
+label555: beq $2, $3, label556
+label556: sw $4, 4($0)
+label557: beq $4, $2, label559
+label558: sw $2, 8($0)
+label559: add $2, $1, $2
+label560: lui $1, 19892
+label561: sub $5, $2, $4
+label562: lw $2, 4($0)
+label563: beq $3, $2, label566
+label564: sub $2, $1, $4
+label565: ori $4, $3, 2070
+label566: sw $3, 4($0)
+label567: sw $1, 8($0)
+label568: sw $4, 8($0)
+label569: add $5, $3, $4
+label570: beq $2, $2, label572
+label571: jal label575
+label572: beq $3, $3, label575
+label573: jalrr $1, $31
+label574: addi $31, $31, 12
+label575: lui $3, 7907
+label576: ori $3, $3, 1900
+label577: jal label581
+label578: lui $3, 32576
+label579: ori $1, $3, 12571
+label580: jr $31
+label581: addi $31, $31, 12
+label582: jalrr $31, $31
+label583: jalrr $31, $31
+label584: jal label588
+label585: beq $3, $5, label588
+label586: jr $31
+label587: addi $31, $31, 12
+label588: sub $2, $1, $4
+label589: lw $1, 4($0)
+label590: beq $5, $4, label591
+label591: beq $1, $2, label593
+label592: sub $3, $3, $5
+label593: jal label596
+label594: jal label596
+label595: jalrr $1, $31
+label596: addi $31, $31, 12
+label597: add $2, $5, $4
+label598: lw $3, 8($0)
+label599: or $5, $1, $1
+label600: jal label603
+label601: jalrr $31, $31
+label602: jr $31
+label603: addi $31, $31, 12
+label604: jalrr $31, $31
+label605: sub $5, $2, $3
+label606: sw $1, 4($0)
+label607: sub $2, $4, $2
+label608: sw $2, 12($0)
+label609: or $1, $2, $3
+label610: add $3, $3, $4
+label611: beq $4, $4, label614
+label612: sw $1, 12($0)
+label613: lui $4, 1134
+label614: sw $1, 8($0)
+label615: beq $2, $1, label617
+label616: beq $4, $2, label620
+label617: jalrr $31, $31
+label618: ori $2, $3, 23356
+label619: sw $3, 0($0)
+label620: beq $1, $4, label622
+label621: ori $4, $5, 1480
+label622: or $3, $4, $3
+label623: jal label626
+label624: jalrr $1, $31
+label625: addi $31, $31, 12
+label626: add $1, $3, $2
+label627: lw $4, 4($0)
+label628: lw $2, 8($0)
+label629: lui $2, 2699
+label630: sub $2, $3, $4
+label631: jalrr $31, $31
+label632: sw $2, 4($0)
+label633: sub $4, $3, $3
+label634: lui $1, 6129
+label635: ori $2, $3, 30461
+label636: jal label638
+label637: sw $2, 12($0)
+label638: add $2, $2, $4
+label639: jalrr $31, $31
+label640: lui $3, 14694
+label641: beq $2, $2, label643
+label642: beq $4, $1, label643
+label643: sw $4, 4($0)
+label644: ori $3, $3, 7480
+label645: sub $3, $2, $4
+label646: jal label649
+label647: lw $4, 8($0)
+label648: jalrr $1, $31
+label649: addi $31, $31, 12
+label650: lw $2, 12($0)
+label651: beq $4, $4, label653
+label652: or $2, $3, $3
+label653: sub $3, $4, $4
+label654: lw $3, 4($0)
+label655: sw $3, 4($0)
+label656: lui $3, 11508
+label657: add $3, $4, $4
+label658: sub $1, $1, $1
+label659: jal label661
+label660: ori $4, $2, 21817
+label661: sw $5, 12($0)
+label662: sub $3, $2, $2
+label663: sw $2, 8($0)
+label664: lw $3, 8($0)
+label665: lw $4, 8($0)
+label666: lw $1, 0($0)
+label667: sub $4, $4, $5
+label668: jalrr $31, $31
+label669: lui $3, 22391
+label670: jr $31
+label671: addi $31, $31, 12
+label672: jal label675
+label673: jalrr $31, $31
+label674: add $3, $3, $1
+label675: jr $31
+label676: addi $31, $31, 12
+label677: jalrr $31, $31
+label678: lw $2, 8($0)
+label679: or $5, $2, $1
+label680: lui $5, 29558
+label681: jal label684
+label682: add $3, $1, $5
+label683: ori $4, $4, 25119
+label684: lui $1, 14696
+label685: lw $3, 4($0)
+label686: jalrr $1, $31
+label687: addi $31, $31, 12
+label688: lui $1, 32566
+label689: lui $2, 26558
+label690: add $4, $5, $3
+label691: jalrr $31, $31
+label692: lw $3, 0($0)
+label693: ori $2, $4, 10749
+label694: add $3, $3, $3
+label695: beq $4, $4, label697
+label696: sub $3, $4, $3
+label697: jalrr $31, $31
+label698: ori $3, $4, 349
+label699: sw $2, 8($0)
+label700: lui $2, 31523
+label701: lw $1, 12($0)
+label702: or $2, $5, $3
+label703: jal label706
+label704: or $4, $4, $4
+label705: or $3, $1, $1
+label706: lw $3, 0($0)
+label707: ori $2, $4, 5196
+label708: lw $5, 12($0)
+label709: jalrr $1, $31
+label710: addi $31, $31, 12
+label711: sw $2, 0($0)
+label712: add $4, $3, $1
+label713: lw $4, 8($0)
+label714: beq $2, $2, label716
+label715: jalrr $31, $31
+label716: lw $4, 8($0)
+label717: jalrr $31, $31
+label718: sw $3, 0($0)
+label719: or $4, $5, $3
+label720: or $1, $3, $1
+label721: jal label723
+label722: jalrr $1, $31
+label723: addi $31, $31, 12
+label724: lw $2, 4($0)
+label725: sub $4, $2, $4
+label726: ori $3, $1, 2760
+label727: or $5, $4, $5
+label728: sw $3, 8($0)
+label729: add $3, $4, $4
+label730: sub $1, $3, $4
+label731: or $2, $3, $2
+label732: lw $3, 12($0)
+label733: jalrr $31, $31
+label734: ori $4, $4, 15972
+label735: sub $2, $2, $5
+label736: ori $5, $5, 4969
+label737: add $3, $1, $3
+label738: lui $4, 16860
+label739: jal label740
+label740: or $3, $5, $2
+label741: jalrr $1, $31
+label742: addi $31, $31, 12
+label743: beq $3, $4, label745
+label744: or $3, $2, $4
+label745: sw $1, 4($0)
+label746: sw $4, 4($0)
+label747: ori $4, $2, 23084
+label748: beq $5, $3, label750
+label749: jal label750
+label750: jal label752
+label751: jr $31
+label752: addi $31, $31, 12
+label753: or $1, $1, $5
+label754: or $3, $4, $1
+label755: lui $3, 16881
+label756: or $3, $1, $2
+label757: sw $3, 4($0)
+label758: sub $5, $3, $4
+label759: ori $3, $3, 29996
+label760: sw $4, 4($0)
+label761: add $5, $4, $3
+label762: lui $5, 13538
+label763: sw $4, 0($0)
+label764: lw $4, 12($0)
+label765: sw $3, 4($0)
+label766: add $3, $4, $2
+label767: or $4, $2, $1
+label768: beq $2, $5, label769
+label769: lui $5, 10805
+label770: add $2, $5, $3
+label771: jalrr $31, $31
+label772: sub $2, $2, $2
+label773: or $3, $4, $3
+label774: jal label776
+label775: jalrr $1, $31
+label776: addi $31, $31, 12
+label777: add $3, $5, $3
+label778: lui $3, 20337
+label779: add $4, $1, $5
+label780: jalrr $31, $31
+label781: jal label783
+label782: sw $4, 8($0)
+label783: ori $4, $3, 20200
+label784: sw $4, 8($0)
+label785: sw $3, 8($0)
+label786: jalrr $1, $31
+label787: addi $31, $31, 12
+label788: sub $1, $2, $2
+label789: or $1, $5, $1
+label790: sub $4, $2, $4
+label791: beq $2, $2, label794
+label792: lw $4, 8($0)
+label793: lui $4, 9477
+label794: or $1, $3, $1
+label795: sw $2, 4($0)
+label796: jalrr $31, $31
+label797: or $3, $3, $3
+label798: sub $2, $5, $4
+label799: lui $2, 15511
+label800: ori $3, $2, 1529
+label801: lui $4, 12809
+label802: lw $4, 4($0)
+label803: lui $4, 3700
+label804: lw $2, 8($0)
+label805: jal label808
+label806: lui $4, 30052
+label807: jalrr $1, $31
+label808: addi $31, $31, 12
+label809: sw $4, 12($0)
+label810: lw $4, 4($0)
+label811: jal label813
+label812: sw $2, 8($0)
+label813: jalrr $1, $31
+label814: addi $31, $31, 12
+label815: jal label819
+label816: jr $31
+label817: addi $31, $31, 12
+label818: ori $4, $1, 12762
+label819: lui $4, 6518
+label820: add $4, $3, $4
+label821: lui $2, 31531
+label822: sub $5, $3, $1
+label823: or $5, $3, $2
+label824: lw $2, 4($0)
+label825: sw $3, 8($0)
+label826: or $3, $2, $5
+label827: beq $2, $2, label829
+label828: or $4, $4, $3
+label829: ori $3, $1, 726
+label830: or $3, $2, $1
+label831: or $2, $1, $1
+label832: beq $5, $3, label835
+label833: jal label836
+label834: or $2, $2, $4
+label835: jal label836
+label836: add $5, $4, $2
+label837: add $1, $2, $2
+label838: lui $1, 10013
+label839: jalrr $31, $31
+label840: ori $1, $4, 22108
+label841: lui $4, 16942
+label842: lui $4, 27384
+label843: or $2, $3, $4
+label844: sub $4, $2, $1
+label845: sw $1, 12($0)
+label846: lw $5, 0($0)
+label847: jalrr $1, $31
+label848: addi $31, $31, 12
+label849: jalrr $31, $31
+label850: lui $4, 21636
+label851: add $4, $4, $1
+label852: sw $2, 12($0)
+label853: ori $2, $1, 26830
+label854: add $4, $5, $4
+label855: jal label857
+label856: beq $3, $2, label857
+label857: lui $2, 23990
+label858: jr $31
+label859: addi $31, $31, 12
+label860: lw $2, 12($0)
+label861: sw $3, 4($0)
+label862: jalrr $31, $31

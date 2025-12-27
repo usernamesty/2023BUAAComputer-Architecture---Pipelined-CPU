@@ -1,0 +1,2 @@
+ISim log file
+Running: D:\p4\mips_isim_beh.exe -intstyle ise -gui -tclbatch isim.cmd -wdb D:/p4/mips_isim_beh.wdb 

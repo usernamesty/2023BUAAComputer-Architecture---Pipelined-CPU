@@ -1,0 +1,5 @@
+set -tmpdir "D:/p5/xst/projnav.tmp"
+set -xsthdpdir "D:/p5/xst"
+elaborate
+-ifn NPC.prj
+-ifmt mixed

@@ -1,0 +1,5 @@
+set -tmpdir "D:/p4/xst/projnav.tmp"
+set -xsthdpdir "D:/p4/xst"
+elaborate
+-ifn mips.prj
+-ifmt mixed

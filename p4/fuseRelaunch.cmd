@@ -1,0 +1,1 @@
+-intstyle "ise" -incremental -lib "unisims_ver" -lib "unimacro_ver" -lib "xilinxcorelib_ver" -o "D:/p4/mips_isim_beh.exe" -prj "D:/p4/mips_beh.prj" "work.mips" "work.glbl" 

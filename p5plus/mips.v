@@ -1,0 +1,327 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date:    23:53:12 12/02/2023 
+// Design Name: 
+// Module Name:    mips 
+// Project Name: 
+// Target Devices: 
+// Tool versions: 
+// Description: 
+//
+// Dependencies: 
+//
+// Revision: 
+// Revision 0.01 - File Created
+// Additional Comments: 
+//
+//////////////////////////////////////////////////////////////////////////////////
+module mips(
+	input clk,
+	input reset
+);
+	//**********  Stage_F  **********//
+	wire stall;
+	wire [31:0]npc;
+	wire [31:0] F_PC, F_Instr;
+    wire [31:0] D_PC, D_Instr;
+    wire [31:0] E_PC, E_Instr;
+    wire [31:0] M_PC, M_Instr;
+    wire [31:0] W_PC, W_Instr;
+	wire [31:0] E_GRFWD,M_GRFWD,W_GRFWD;
+	IFU F_ifu(
+	.NPC(npc),
+	.reset(reset),
+	.clk(clk),
+	.stall(stall),
+	.PC(F_PC),
+	.Instr(F_Instr)
+	)	;
+
+
+	//**********  FD  **********//
+	F_D_Reg FD_reg(
+		.clk(clk),
+		.reset(reset),
+		.stall(stall),
+
+		.F_PC(F_PC),
+		.F_instr(F_Instr),	//input
+
+		.D_PC(D_PC),
+		.D_instr(D_Instr)	//output
+	);
+	//**********  FD  **********//
+	wire[31:0] D_FWD_rs_data, D_FWD_rt_data;
+
+	//**********  Stage_D  **********//
+	wire [31:0]E_ALUResult,M_ALUResult,W_ALUResult;
+	wire [31:0]D_rs_data,E_rs_data,M_rs_data;
+	wire [31:0]D_rt_data,E_rt_data,M_rt_data;
+
+	wire [5:0]OpCode;
+	wire [4:0]D_rs_addr,E_rs_addr,M_rs_addr;
+	wire [4:0]D_rt_addr,E_rt_addr,M_rt_addr;
+	wire [4:0]rd_addr;
+	wire [5:0]Funct;
+	wire [25:0]D_imm26;
+	wire [15:0]D_imm16;
+	wire D_jump,E_jump,M_jump,W_jump;
+
+	assign OpCode=D_Instr[31:26];
+	assign D_rs_addr=D_Instr[25:21];
+	assign D_rt_addr=D_Instr[20:16];
+	assign rd_addr=D_Instr[15:11];
+	assign Funct=D_Instr[5:0];
+	assign D_imm26=D_Instr[25:0];
+	assign D_imm16=D_Instr[15:0];// Instr拆解
+
+	wire [31:0]M_dm_outdata,W_dm_outdata;
+	wire [2:0]D_NPCOp;
+
+	NPC D_npc1(
+	.F_PC(F_PC),
+	.D_PC(D_PC),
+	.NPCOp(D_NPCOp),
+	.D_imm26(D_imm26),
+	.D_if_beq(D_jump),
+	.D_imm16(D_imm16),
+	.NPC(npc),
+	.rs(D_FWD_rs_data)
+	);
+
+	wire [2:0]D_ALUOp,E_ALUOp;
+	wire [2:0]D_MemtoReg,E_MemtoReg,M_MemtoReg,W_MemtoReg;
+	wire D_MemWrite,E_MemWrite,M_MemWrite,W_MemWrite;
+	wire D_ALUSrc,E_ALUSrc;
+	wire [1:0]D_RegDst;
+	wire D_ExtOp;
+	wire D_RegWrite,E_RegWrite,M_RegWrite,W_RegWrite;
+	wire [2:0]CMPOp;
+
+	wire [2:0]D_Tuse_rs,D_Tuse_rt,D_Tnew,E_Tnew,M_Tnew;
+	ctrler D_ctrl1(
+	.OpCode(OpCode),
+	.Funct(Funct),
+	.ALUOp(D_ALUOp),
+	.MemtoReg(D_MemtoReg),
+	.MemWrite(D_MemWrite),
+	.ALUSrc(D_ALUSrc),
+	.RegDst(D_RegDst),
+	.ExtOp(D_ExtOp),
+	.RegWrite(D_RegWrite),
+	//.jump_beq(D_jump),
+	.NPCOp(D_NPCOp),
+	.CMPOp(CMPOp),
+	.D_Tuse_rs(D_Tuse_rs),
+	.D_Tuse_rt(D_Tuse_rt),
+	.D_Tnew(D_Tnew)
+	);
+
+	wire [31:0]D_Signimm,E_Signimm,M_Signimm;
+	EXT D_ext1(
+	.imm16(D_imm16),
+	.EXTOp(D_ExtOp),
+	.Signimm(D_Signimm)
+	);
+
+	wire [4:0]D_RegWaddr,E_RegWaddr,M_RegWaddr,W_RegWaddr;
+	assign D_RegWaddr = (D_RegDst==0)?D_rt_addr:
+						(D_RegDst==1)?rd_addr:31;
+
+	assign D_FWD_rs_data = (D_rs_addr == 0) ? 0 :
+                           (D_rs_addr == E_RegWaddr&&E_RegWrite) ? E_GRFWD :
+                           (D_rs_addr == M_RegWaddr&&M_RegWrite) ? M_GRFWD :
+                           D_rs_data;
+    
+    assign D_FWD_rt_data = (D_rt_addr == 0) ? 0 :
+                           (D_rt_addr == E_RegWaddr&&E_RegWrite) ? E_GRFWD :
+                           (D_rt_addr == M_RegWaddr&&M_RegWrite) ? M_GRFWD :
+                           D_rt_data;
+
+	GRF grf1(
+	.A1(D_rs_addr),
+	.A2(D_rt_addr),
+	.A3(W_RegWaddr),
+	.clk(clk),
+	.reset(reset),
+	.we(W_RegWrite),
+	.WPC(W_PC),
+	.WD(W_GRFWD),
+	//.NPCOp(NPCOp),
+	.out1(D_rs_data),
+	.out2(D_rt_data)
+	);
+
+	CMP D_cmp(
+		.CMPOp(D_NPCOp),
+		.rsData(D_FWD_rs_data),
+		.rtData(D_FWD_rt_data),
+		.jump(D_jump)
+	);
+	
+	wire E_stall_rs = (E_RegWaddr == D_rs_addr && D_rs_addr != 0) && (E_Tnew > D_Tuse_rs);
+    wire E_stall_rt = (E_RegWaddr == D_rt_addr && D_rt_addr != 0) && (E_Tnew > D_Tuse_rt);
+
+    wire M_stall_rs = (M_RegWaddr == D_rs_addr && D_rs_addr != 0) && (M_Tnew > D_Tuse_rs);
+    wire M_stall_rt = (M_RegWaddr == D_rt_addr && D_rt_addr != 0) && (M_Tnew > D_Tuse_rt);
+
+    assign stall = E_stall_rs | E_stall_rt | M_stall_rs | M_stall_rt;
+
+	//**********  DE  **********//
+	D_E_reg DE_reg(
+		.clk(clk),
+		.reset(reset),
+		.stall(stall),
+
+		.D_PC(D_PC),
+    	.D_Instr(D_Instr),
+    	.D_Signimm(D_Signimm),
+    	.D_rs_data(D_FWD_rs_data),
+    	.D_rt_data(D_FWD_rt_data),
+    	.D_CMjump(D_jump),
+    	.D_RegWaddr(D_RegWaddr),
+		.D_rs_addr(D_rs_addr),
+		.D_rt_addr(D_rt_addr),//input 
+
+		.E_RegWaddr(E_RegWaddr),
+    	.E_PC(E_PC),
+    	.E_Instr(E_Instr),
+    	.E_Signimm(E_Signimm),
+    	.E_rs_data(E_rs_data),
+    	.E_rt_data(E_rt_data),
+		.E_rs_addr(E_rs_addr),
+		.E_rt_addr(E_rt_addr),
+    	.E_CMjump(E_jump),
+
+		.D_ALUOp(D_ALUOp),
+		.D_MemtoReg(D_MemtoReg),
+		.D_MemWrite(D_MemWrite),
+		.D_ALUSrc(D_ALUSrc),
+		.D_RegWrite(D_RegWrite),
+		//input D_jump_beq,
+
+    	.E_ALUOp(E_ALUOp),
+		.E_MemWrite(E_MemWrite),
+		.E_ALUSrc(E_ALUSrc),
+		.E_MemtoReg(E_MemtoReg),
+		.E_RegWrite(E_RegWrite),
+
+		.D_Tnew(D_Tnew),
+		.E_Tnew(E_Tnew)
+	);
+	//**********  DE  **********//
+	wire [31:0]E_FWD_rs_data,E_FWD_rt_data;
+
+	//**********  Stage_E  **********//
+	
+	assign E_FWD_rs_data = (E_rs_addr == 0) ? 0 :
+                           (E_rs_addr == M_RegWaddr &&M_RegWrite) ? M_GRFWD :
+                           (E_rs_addr == W_RegWaddr &&W_RegWrite) ? W_GRFWD :
+                           E_rs_data;
+
+    assign E_FWD_rt_data = (E_rt_addr == 0) ? 0 :
+                           (E_rt_addr == M_RegWaddr&&M_RegWrite) ? M_GRFWD :
+                           (E_rt_addr == W_RegWaddr&&W_RegWrite) ? W_GRFWD :
+                           E_rt_data;
+
+	assign E_GRFWD = (E_MemtoReg == 2) ? E_PC + 8 :
+                     32'bz;
+	ALU alu1(
+	.ALUOp(E_ALUOp),
+	.RD1(E_FWD_rs_data),
+	.RD2((E_ALUSrc==0)?E_FWD_rt_data:E_Signimm),
+	.ALUResult(E_ALUResult)
+	//.if_beq(if_beq)
+	);
+wire en=1;
+	//**********  EM  **********//
+	E_M_reg EM_reg(
+		.clk(clk),
+		.reset(reset),
+		.En(en),
+
+		.E_PC(E_PC),
+    	.E_Instr(E_Instr),
+    	.E_rt_data(E_FWD_rt_data),
+    	.E_Signimm(E_Signimm),
+    	.E_ALUResult(E_ALUResult),
+    	.E_RegWaddr(E_RegWaddr),
+		.E_rt_addr(E_rt_addr),
+
+		.M_RegWaddr(M_RegWaddr),
+    	.M_PC(M_PC),
+    	.M_Instr(M_Instr), 
+    	.M_rt_data(M_rt_data),
+    	.M_Signimm(M_Signimm),
+    	.M_ALUResult(M_ALUResult),
+		.M_rt_addr(M_rt_addr),
+
+		.E_MemtoReg(E_MemtoReg),
+		.E_MemWrite(E_MemWrite),
+		.E_RegWrite(E_RegWrite),
+
+    	.M_MemtoReg(M_MemtoReg),
+		.M_MemWrite(M_MemWrite),
+		.M_RegWrite(M_RegWrite),
+		
+		.E_Tnew(E_Tnew),
+		.M_Tnew(M_Tnew)
+
+	);
+	//**********  EM  **********//
+	wire [31:0]M_FWD_rt_data;
+	
+	//**********  Stage_M  **********//
+
+	assign M_FWD_rt_data = (M_rt_addr == 0) ? 0 :
+                           (M_rt_addr == W_RegWaddr&&W_RegWrite) ? W_GRFWD :
+                           M_rt_data;
+
+	assign M_GRFWD = (M_MemtoReg == 2) ? M_PC + 8 :
+                     (M_MemtoReg == 0) ? M_ALUResult :
+                     32'bz;
+	DM dm1(
+	.clk(clk),
+	.reset(reset),
+	.MemWrite(M_MemWrite), 
+	.wAddr(M_ALUResult),
+	.indata(M_FWD_rt_data),
+	.pc(M_PC),
+	.dm_outdata(M_dm_outdata)
+	);
+
+	//**********  MW  **********//
+
+
+	M_W_reg MW_reg(
+		.clk(clk),
+		.reset(reset),
+		.En(en),
+
+		.M_PC(M_PC),
+    	.M_Instr(M_Instr),
+    	.M_ALUResult(M_ALUResult),
+   	 	.M_DM_outdata(M_dm_outdata),
+    	.M_RegWaddr(M_RegWaddr),
+
+    	.W_RegWaddr(W_RegWaddr),
+    	.W_PC(W_PC),
+    	.W_Instr(W_Instr),
+    	.W_ALUResult(W_ALUResult),
+    	.W_DM_outdata(W_dm_outdata),
+
+		.M_MemtoReg(M_MemtoReg),
+		.M_RegWrite(M_RegWrite),
+
+		.W_RegWrite(W_RegWrite),
+    	.W_MemtoReg(W_MemtoReg)
+	);
+
+	assign W_GRFWD = (W_MemtoReg==0)?W_ALUResult:
+					(W_MemtoReg==1)?W_dm_outdata:
+					W_PC+8;
+endmodule
+`default_nettype none

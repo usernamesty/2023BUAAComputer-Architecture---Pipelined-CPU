@@ -1,0 +1,56 @@
+Running: /opt/Xilinx/14.7/ISE_DS/ISE/bin/lin64/unwrapped/fuse -intstyle ise -incremental -lib unisims_ver -lib unimacro_ver -lib xilinxcorelib_ver -o /home/co-eda/Desktop/p6/mips_txt_isim_beh.exe -prj /home/co-eda/Desktop/p6/mips_txt_beh.prj work.mips_txt work.glbl 
+ISim P.20131013 (signature 0xfbc00daa)
+Number of CPUs detected in this system: 1
+Turning on mult-threading, number of parallel sub-compilation jobs: 0 
+Determining compilation order of HDL files
+Analyzing Verilog file "/home/co-eda/Desktop/p6/NPC.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/M_W_reg.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/M_DE.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/M_BE.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/MDU.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/IFU.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/GRF.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/F_D_Reg.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/E_M_reg.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/EXT.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/D_E_reg.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/ctrler.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/CMP.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/ALU.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/mips.v" into library work
+Analyzing Verilog file "/home/co-eda/Desktop/p6/mips_tb.v" into library work
+Analyzing Verilog file "/opt/Xilinx/14.7/ISE_DS/ISE//verilog/src/glbl.v" into library work
+Starting static elaboration
+WARNING:HDLCompiler:1016 - "/home/co-eda/Desktop/p6/mips.v" Line 50: Port Instr is not connected to this instance
+WARNING:HDLCompiler:1016 - "/home/co-eda/Desktop/p6/mips.v" Line 129: Port ifjalrr is not connected to this instance
+WARNING:HDLCompiler:1016 - "/home/co-eda/Desktop/p6/mips.v" Line 188: Port ifjalrr is not connected to this instance
+WARNING:HDLCompiler:1016 - "/home/co-eda/Desktop/p6/mips.v" Line 210: Port En is not connected to this instance
+WARNING:HDLCompiler:1016 - "/home/co-eda/Desktop/p6/mips.v" Line 278: Port if_beq is not connected to this instance
+WARNING:HDLCompiler:1016 - "/home/co-eda/Desktop/p6/mips.v" Line 306: Port E_jump_beq is not connected to this instance
+WARNING:HDLCompiler:1016 - "/home/co-eda/Desktop/p6/mips.v" Line 381: Port M_jump is not connected to this instance
+Completed static elaboration
+Fuse Memory Usage: 83224 KB
+Fuse CPU Usage: 1990 ms
+Compiling module IFU
+Compiling module F_D_Reg
+Compiling module NPC
+Compiling module ctrler
+Compiling module EXT
+Compiling module GRF
+Compiling module CMP
+Compiling module D_E_reg
+Compiling module ALU
+Compiling module MDU
+Compiling module E_M_reg
+Compiling module M_BE
+Compiling module M_DE
+Compiling module M_W_reg
+Compiling module mips
+Compiling module mips_txt
+Compiling module glbl
+Time Resolution for simulation is 1ps.
+Compiled 17 Verilog Units
+Built simulation executable /home/co-eda/Desktop/p6/mips_txt_isim_beh.exe
+Fuse Memory Usage: 88156 KB
+Fuse CPU Usage: 2090 ms
+GCC CPU Usage: 2690 ms

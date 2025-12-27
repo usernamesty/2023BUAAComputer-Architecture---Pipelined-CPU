@@ -1,0 +1,5 @@
+set -tmpdir "/home/co-eda/Desktop/p5/xst/projnav.tmp"
+set -xsthdpdir "/home/co-eda/Desktop/p5/xst"
+elaborate
+-ifn E_M_reg.prj
+-ifmt mixed

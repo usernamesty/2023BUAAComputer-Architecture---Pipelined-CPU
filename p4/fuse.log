@@ -1,0 +1,32 @@
+Running: C:\Xilinx\14.7\ISE_DS\ISE\bin\nt64\unwrapped\fuse.exe -intstyle ise -incremental -lib unisims_ver -lib unimacro_ver -lib xilinxcorelib_ver -o D:/p4/mips_isim_beh.exe -prj D:/p4/mips_beh.prj work.mips work.glbl 
+ISim P.20131013 (signature 0x7708f090)
+Number of CPUs detected in this system: 16
+Turning on mult-threading, number of parallel sub-compilation jobs: 32 
+Determining compilation order of HDL files
+Analyzing Verilog file "D:/p4/NPC.v" into library work
+Analyzing Verilog file "D:/p4/IFU.v" into library work
+Analyzing Verilog file "D:/p4/GRF.v" into library work
+Analyzing Verilog file "D:/p4/EXT.v" into library work
+Analyzing Verilog file "D:/p4/DM.v" into library work
+Analyzing Verilog file "D:/p4/controller.v" into library work
+Analyzing Verilog file "D:/p4/ALU.v" into library work
+Analyzing Verilog file "D:/p4/mips.v" into library work
+Analyzing Verilog file "C:/Xilinx/14.7/ISE_DS/ISE//verilog/src/glbl.v" into library work
+Starting static elaboration
+WARNING:HDLCompiler:1016 - "D:/p4/mips.v" Line 30: Port InStr is not connected to this instance
+Completed static elaboration
+Compiling module IFU
+Compiling module NPC
+Compiling module controller
+Compiling module GRF
+Compiling module ALU1
+Compiling module EXT
+Compiling module dm
+Compiling module mips
+Compiling module glbl
+Time Resolution for simulation is 1ps.
+Waiting for 1 sub-compilation(s) to finish...
+Compiled 9 Verilog Units
+Built simulation executable D:/p4/mips_isim_beh.exe
+Fuse Memory Usage: 30824 KB
+Fuse CPU Usage: 124 ms

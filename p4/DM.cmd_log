@@ -1,0 +1,1 @@
+xst -intstyle ise -ifn "D:/p4/DM.xst" -ofn "D:/p4/DM.syr" 
